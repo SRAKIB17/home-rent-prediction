@@ -1765,3 +1765,10 @@ body {
     display: none; /* simple mobile fallback */
   }
 }
+
+.inline-status-icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+}
+

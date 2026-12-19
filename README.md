@@ -1,10 +1,10 @@
-# 🏠 Home Rent Prediction System (ML + Flask Web App)
+#  Home Rent Prediction System (ML + Flask Web App)
 
 An end-to-end Machine Learning web application designed to predict residential monthly home rent in Mymensingh, Bangladesh (in BDT ৳). Built with **Python, Scikit-Learn, and Flask**, this project is structured for academic presentations, school/college submissions, and viva examinations.
 
 ---
 
-## 📌 Project Overview
+##  Project Overview
 - **Domain:** Real Estate Valuation & Machine Learning Regression
 - **Target Currency:** Bangladeshi Taka (৳ BDT)
 - **Focus Area:** Mymensingh City (Charpara, Kachijhuli, Town Hall, Ganginar Par, Maskanda, Notun Bazar, Shehora, Akua, Sankipara, Choto Bazar, Kewatkhali, Panditpara)
@@ -12,7 +12,7 @@ An end-to-end Machine Learning web application designed to predict residential m
 
 ---
 
-## 🚀 Key Features
+##  Key Features
 - **100% Pipeline Consistency:** Uses `ColumnTransformer` + `Pipeline` (OneHotEncoder + StandardScaler) saved via `joblib`, preventing data leakage and preprocessing mismatches.
 - **Multi-Algorithm Evaluation:** Automatically trains and compares 4 algorithms:
   1. Linear Regression
@@ -26,7 +26,7 @@ An end-to-end Machine Learning web application designed to predict residential m
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 - **Backend:** Python 3.9+, Flask
 - **Machine Learning:** Scikit-Learn, Pandas, NumPy
 - **Visualizations:** Matplotlib, Seaborn
@@ -35,7 +35,7 @@ An end-to-end Machine Learning web application designed to predict residential m
 
 ---
 
-## 📁 Project Folder Structure
+##  Project Folder Structure
 ```text
 home-rent-prediction/
 │
@@ -73,7 +73,7 @@ home-rent-prediction/
 
 ---
 
-## ⚙️ Installation & How to Run
+##  Installation & How to Run
 
 ### Step 1: Clone or Navigate to Project Directory
 ```bash
@@ -115,11 +115,11 @@ python train.py
 python app.py
 ```
 Open your browser and navigate to:
-👉 **`http://127.0.0.1:5000`**
+ **`http://127.0.0.1:5000`**
 
 ---
 
-## 🔌 REST API Documentation
+##  REST API Documentation
 
 ### Endpoint:
 `POST /api/predict`
@@ -158,17 +158,17 @@ Open your browser and navigate to:
 
 ---
 
-## 📈 Evaluation Metrics Summary
+##  Evaluation Metrics Summary
 | Model | MAE (৳) | RMSE (৳) | $R^2$ Score | Status |
 |---|---|---|---|---|
-| **Gradient Boosting** | **~1,815** | **~2,451** | **0.9564** | 🏆 **Best Model** |
+| **Gradient Boosting** | **~1,815** | **~2,451** | **0.9564** |  **Best Model** |
 | Linear Regression | ~2,104 | ~2,685 | 0.9477 | Evaluated |
 | Random Forest Regressor | ~2,395 | ~3,286 | 0.9216 | Evaluated |
 | Decision Tree Regressor | ~3,392 | ~4,642 | 0.8436 | Baseline |
 
 ---
 
-## 🔮 Future Improvements
+##  Future Improvements
 1. Integration of real-time geospatial coordinates & proximity to Mymensingh Medical College & BAU campus.
 2. User authentication for landlords to save and manage listings.
 3. Integration with a live database like PostgreSQL / SQLite for persistent user reviews.

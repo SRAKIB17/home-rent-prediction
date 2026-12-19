@@ -51,19 +51,19 @@ def load_saved_model():
     if os.path.exists(MODEL_PATH):
         try:
             model_pipeline = joblib.load(MODEL_PATH)
-            print(f"✅ Loaded ML pipeline successfully from {MODEL_PATH}")
+            print(f" Loaded ML pipeline successfully from {MODEL_PATH}")
         except Exception as e:
-            print(f"❌ Error loading model: {e}")
+            print(f" Error loading model: {e}")
     else:
-        print(f"⚠️ Warning: Model file {MODEL_PATH} not found. Please run train.py first.")
+        print(f" Warning: Model file {MODEL_PATH} not found. Please run train.py first.")
 
     if os.path.exists(METADATA_PATH):
         try:
             with open(METADATA_PATH, "r") as f:
                 model_metadata = json.load(f)
-            print(f"✅ Loaded model metadata from {METADATA_PATH}")
+            print(f" Loaded model metadata from {METADATA_PATH}")
         except Exception as e:
-            print(f"⚠️ Could not load metadata: {e}")
+            print(f" Could not load metadata: {e}")
 
 # Initial load
 load_saved_model()
@@ -439,5 +439,5 @@ def api_predict():
 if __name__ == '__main__':
     # Start Flask development server
     port = int(os.environ.get("PORT", 5000))
-    print(f"\n🚀 Starting Home Rent Prediction Flask Server on http://127.0.0.1:{port}")
+    print(f"\n Starting Home Rent Prediction Flask Server on http://127.0.0.1:{port}")
     app.run(host='0.0.0.0', port=port, debug=True)

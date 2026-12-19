@@ -179,7 +179,7 @@ def generate_house_rent_dataset(num_samples: int = 1600, output_path: str = "dat
     # Ensure directory exists
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     df.to_csv(output_path, index=False)
-    print(f"✅ Generated {len(df)} records saved successfully to '{output_path}'")
+    print(f" Generated {len(df)} records saved successfully to '{output_path}'")
     print("\nSample Data (First 5 records):")
     print(df.head())
     print("\nDataset Summary Statistics:")

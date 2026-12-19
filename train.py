@@ -171,7 +171,7 @@ def train_and_evaluate_models():
     best_pipeline = trained_pipelines[best_model_name]
 
     print("\n" + "=" * 70)
-    print(f"🏆 BEST MODEL SELECTED: {best_model_name}")
+    print(f" BEST MODEL SELECTED: {best_model_name}")
     print(f"   R² Score: {best_r2:.4f} ({best_r2*100:.2f}%)")
     print(f"   RMSE: ৳ {best_rmse:,.2f}")
     print(f"   MAE:  ৳ {best_mae:,.2f}")
@@ -181,7 +181,7 @@ def train_and_evaluate_models():
     os.makedirs("model", exist_ok=True)
     model_file_path = "model/rent_prediction_model.pkl"
     joblib.dump(best_pipeline, model_file_path)
-    print(f"✅ Saved complete model pipeline to '{model_file_path}'")
+    print(f" Saved complete model pipeline to '{model_file_path}'")
 
     # 10. Extract Feature Importance (if tree-based)
     feature_importances = []
@@ -219,13 +219,13 @@ def train_and_evaluate_models():
     }
     with open("model/model_metadata.json", "w") as f:
         json.dump(metadata, f, indent=4)
-    print("✅ Model metadata saved to 'model/model_metadata.json'")
+    print(" Model metadata saved to 'model/model_metadata.json'")
 
     # 11. Generate Evaluation Graphs for Presentation & Web UI
     os.makedirs("static/graphs", exist_ok=True)
     generate_visualizations(df, y_test, test_predictions, best_model_name, results_df, all_feature_names, fitted_regressor)
 
-    print("\n🎉 Training workflow completed successfully!")
+    print("\n Training workflow completed successfully!")
 
 
 def generate_visualizations(df, y_test, test_predictions, best_model_name, results_df, all_feature_names, regressor):
@@ -308,7 +308,7 @@ def generate_visualizations(df, y_test, test_predictions, best_model_name, resul
     plt.savefig('static/graphs/model_comparison.png', dpi=200, bbox_inches='tight')
     plt.close()
 
-    print("✅ All 5 evaluation graphs saved in 'static/graphs/'")
+    print(" All 5 evaluation graphs saved in 'static/graphs/'")
 
 
 if __name__ == "__main__":

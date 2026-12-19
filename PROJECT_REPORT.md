@@ -542,7 +542,7 @@ The landing page welcomes users with an engaging hero section outlining the syst
 
 ```
 +-----------------------------------------------------------------------------------+
-|  🏠 HomeRent Mymensingh        [Home]   [Model Analytics]   [REST API Docs]       |
+|   HomeRent Mymensingh        [Home]   [Model Analytics]   [REST API Docs]       |
 +-----------------------------------------------------------------------------------+
 |                                                                                   |
 |    Find Fair, Data-Driven Home Rent in Mymensingh City                            |
@@ -575,9 +575,9 @@ The input form allows users to enter precise physical dimensions, structural con
 |  Total Floors:      [ 7 Stories        ▼ ]   Building Age:  [ 3 Years            ]|
 |                                                                                   |
 |  Amenities:                                                                       |
-|  [✓] Fully Furnished        [✓] Parking Space        [✓] Balcony Access           |
+|  [] Fully Furnished        [] Parking Space        [] Balcony Access           |
 |                                                                                   |
-|  [ ⚡ Calculate Estimated Rent ]                                                  |
+|  [  Calculate Estimated Rent ]                                                  |
 +-----------------------------------------------------------------------------------+
 ```
 <center><b>Figure 04: Property Specification Form and Input Controls</b></center>
@@ -595,9 +595,9 @@ To enable instant demonstration and testing without manual typing, three typical
 
 ```
 +-----------------------------------------------------------------------------------+
-|  ⚡ Quick Demonstration Presets:                                                  |
+|   Quick Demonstration Presets:                                                  |
 |                                                                                   |
-|  [ 🎓 Bachelor Pad (Maskanda) ]   [ 👨‍👩‍👧 Family Flat (Charpara) ]   [ 🌟 Luxury Duplex (Kachijhuli) ]|
+|  [  Bachelor Pad (Maskanda) ]   [  Family Flat (Charpara) ]   [  Luxury Duplex (Kachijhuli) ]|
 |  (1 Bed, 1 Bath, 450 sqft)        (3 Bed, 2 Bath, 1250 sqft)      (4 Bed, 4 Bath, 2600 sqft)      |
 +-----------------------------------------------------------------------------------+
 ```
@@ -616,7 +616,7 @@ Upon submission, the system displays an interactive valuation card with a comple
 
 ```
 +-----------------------------------------------------------------------------------+
-|  🎯 Official Valuation Certificate                                                |
+|   Official Valuation Certificate                                                |
 |                                                                                   |
 |  ESTIMATED MONTHLY RENT:                                                          |
 |  ৳ 23,500 BDT / month                                                             |
@@ -628,7 +628,7 @@ Upon submission, the system displays an interactive valuation card with a comple
 |  • Amenities: Furnished (+৳ 2,500) | Parking (+৳ 1,200) | Balcony (+৳ 500)        |
 |  • Model Engine: Gradient Boosting Regressor (R² = 95.64%)                        |
 |                                                                                   |
-|  [ 📥 Download Summary Card (PNG) ]          [ 🔄 Calculate Another Property ]    |
+|  [  Download Summary Card (PNG) ]          [  Calculate Another Property ]    |
 +-----------------------------------------------------------------------------------+
 ```
 <center><b>Figure 06: Prediction Result & Valuation Breakdown Card</b></center>
@@ -647,7 +647,7 @@ Users can download the valuation card as a high-resolution PNG image for offline
 ```
 +-----------------------------------------------------------------------------------+
 |  +-------------------------------------------------------------+                  |
-|  |  🏠 Mymensingh Home Rent Valuation Certificate              |                  |
+|  |   Mymensingh Home Rent Valuation Certificate              |                  |
 |  |  Date: September 14, 2026 | ID: #MYM-2026-8C06              |                  |
 |  |                                                             |                  |
 |  |  Estimated Rent: ৳ 23,500 / month                           |                  |
@@ -676,7 +676,7 @@ Four machine learning regression models were trained on 1,280 samples and evalua
 
 | Algorithmic Paradigm | Model Name | MAE (৳) | MSE | RMSE (৳) | $R^2$ Score | Accuracy (%) | Status |
 |---|---|---|---|---|---|---|---|
-| **Sequential Boosting** | **Gradient Boosting** | **৳ 1,815.49** | **6,007,959.77** | **৳ 2,451.11** | **0.9564** | **95.64%** | 🏆 **Best Model** |
+| **Sequential Boosting** | **Gradient Boosting** | **৳ 1,815.49** | **6,007,959.77** | **৳ 2,451.11** | **0.9564** | **95.64%** |  **Best Model** |
 | **Parametric Linear** | Linear Regression | ৳ 2,104.03 | 7,210,686.20 | ৳ 2,685.27 | 0.9477 | 94.77% | Competitive |
 | **Bagging Ensemble** | Random Forest | ৳ 2,395.28 | 10,798,369.95 | ৳ 3,286.09 | 0.9216 | 92.16% | Robust |
 | **Single Decision Tree**| Decision Tree (CART) | ৳ 3,392.29 | 21,551,928.05 | ৳ 4,642.41 | 0.8436 | 84.36% | Baseline |
