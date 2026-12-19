@@ -1,44 +1,21 @@
 {% extends "base.html" %}
 
-{% block title %}Predict Home Rent - Mymensingh Real Estate ML Model{% endblock %}
+{% block title %}HomeRent Mymensingh | Rent estimates{% endblock %}
 
 {% block content %}
-<!-- HERO BANNER -->
+<!-- HOME INTRO -->
 <section class="hero-banner">
-    <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); padding: 0.4rem 1.1rem; border-radius: 30px; margin-bottom: 1.15rem; font-size: 0.88rem; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.3);">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
-        <span>AI-Powered Mymensingh Residential Rent Estimator</span>
+    <div class="hero-copy">
+        <p class="hero-eyebrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Mymensingh, Bangladesh
+        </p>
+        <h1 class="hero-title">Rent estimates for Mymensingh homes</h1>
+        <p class="hero-subtitle">Choose an area and add a few details about the home. Get a rent estimate to help plan your next move.</p>
+        <a class="hero-cta" href="#prediction-form">Estimate rent <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <span class="hero-note">For apartments and homes across the city</span>
     </div>
-    <h1 class="hero-title">Smart Home Rent Prediction</h1>
-    <p class="hero-subtitle">
-        Estimate accurate residential rental prices across 12 prime Mymensingh zones using trained machine learning algorithms with multi-parameter property valuation.
-    </p>
-    <div class="hero-tags">
-        <span class="tag-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;">
-                <circle cx="12" cy="8" r="7"></circle>
-                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
-            </svg>
-            Model: {{ metadata.best_model if metadata and metadata.best_model else 'Gradient Boosting' }}
-        </span>
-        <span class="tag-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
-            Accuracy: {{ "{:.2f}%".format((metadata.r2_score if metadata and metadata.r2_score else 0.9564) * 100) }} (R² = {{ "{:.4f}".format(metadata.r2_score if metadata and metadata.r2_score else 0.9564) }})
-        </span>
-        <span class="tag-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            Mymensingh Real Estate Focus
-        </span>
-    </div>
+    <div class="hero-art" aria-hidden="true"><img src="{{ url_for('static', filename='logo.png') }}" alt=""></div>
 </section>
 
 <!-- STATS RIBBON -->
@@ -52,7 +29,7 @@
         </div>
         <div>
             <div class="ribbon-info-val">12 Areas</div>
-            <div class="ribbon-info-lbl">Mymensingh Prime Zones</div>
+            <div class="ribbon-info-lbl">Areas in Mymensingh</div>
         </div>
     </div>
 
@@ -66,31 +43,29 @@
         </div>
         <div>
             <div class="ribbon-info-val">{{ metadata.dataset_size if metadata and metadata.dataset_size else '1,600' }}+</div>
-            <div class="ribbon-info-lbl">Trained Data Records</div>
+            <div class="ribbon-info-lbl">Rental records in dataset</div>
         </div>
     </div>
 
     <div class="stats-ribbon-card">
-        <div class="ribbon-icon-box" style="background: #f5f3ff; color: #7c3aed;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+        <div class="ribbon-icon-box" style="background: #e7f6f5; color: #0b777c;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="9" cy="6" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="7" cy="18" r="2"></circle>
             </svg>
         </div>
         <div>
-            <div class="ribbon-info-val">{{ "{:.2f}%".format((metadata.r2_score if metadata and metadata.r2_score else 0.9564) * 100) }}</div>
-            <div class="ribbon-info-lbl">Model R² Accuracy</div>
+            <div class="ribbon-info-val">11</div>
+            <div class="ribbon-info-lbl">Home details considered</div>
         </div>
-    </div>
-
-    <div class="stats-ribbon-card">
+    </div>    <div class="stats-ribbon-card">
         <div class="ribbon-icon-box" style="background: #fffbeb; color: #d97706;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
         </div>
         <div>
-            <div class="ribbon-info-val">&lt; 50ms</div>
-            <div class="ribbon-info-lbl">Real-time Inference</div>
+            <div class="ribbon-info-val">&#2547; BDT</div>
+            <div class="ribbon-info-lbl">Monthly rent estimates</div>
         </div>
     </div>
 </div>
@@ -107,14 +82,14 @@
                     <line x1="16" y1="17" x2="8" y2="17"></line>
                     <polyline points="10 9 9 9 8 9"></polyline>
                 </svg>
-                Property Specification Form
+                Tell us about the home
             </h2>
             <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.3rem;">
-                Provide property dimensions and amenities to compute the exact monthly rent in <strong>BDT (৳)</strong>.
+                Add a few details to get an estimated monthly rent in <strong>BDT (&#2547;)</strong>.
             </p>
         </div>
         <span class="tag-badge" style="background: #eff6ff; color: #2563eb; border-color: #bfdbfe; font-size: 0.8rem;">
-            11 Input Parameters
+            Monthly estimate · BDT
         </span>
     </div>
 
@@ -124,7 +99,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
-            1-Click Demo Profiles:
+            Try an example:
         </span>
         <button type="button" class="preset-btn" data-preset="charpara-family">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -358,7 +333,7 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                     </svg>
-                    Calculate Estimated Rent Price
+                    Estimate monthly rent
                 </button>
             </div>
 
@@ -384,9 +359,9 @@
                 <line x1="1" y1="14" x2="4" y2="14"></line>
             </svg>
         </div>
-        <h3 class="feature-prop-title">Multi-Feature Scikit-Learn Engine</h3>
+        <h3 class="feature-prop-title">A few details make a difference</h3>
         <p class="feature-prop-desc">
-            Evaluates 11 quantitative & categorical real estate dimensions simultaneously via OneHotEncoder & StandardScaler pipelines without data leakage.
+            Location, size, bedrooms and amenities all help shape a useful estimate for a home.
         </p>
     </div>
 
@@ -398,9 +373,9 @@
                 <circle cx="12" cy="10" r="3"></circle>
             </svg>
         </div>
-        <h3 class="feature-prop-title">Mymensingh Micro-Market Pricing</h3>
+        <h3 class="feature-prop-title">Made for Mymensingh</h3>
         <p class="feature-prop-desc">
-            Captures real Mymensingh price gradients—differentiating Medical College & Hospital hubs (Charpara), upscale areas (Kachijhuli), commercial centers (Town Hall, Ganginar Par), and suburban zones (Maskanda, Akua).
+            Compare homes across familiar neighborhoods, from Charpara and Kachijhuli to Maskanda and Akua.
         </p>
     </div>
 
@@ -411,9 +386,9 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             </svg>
         </div>
-        <h3 class="feature-prop-title">Confidence Bounds & Tolerance</h3>
+        <h3 class="feature-prop-title">A helpful starting point</h3>
         <p class="feature-prop-desc">
-            Every prediction delivers a point estimate alongside a statistical range calculated from Root Mean Squared Error (RMSE) for market negotiation.
+            Use the estimate as a guide while you explore options and talk through a rental price.
         </p>
     </div>
 </div>
