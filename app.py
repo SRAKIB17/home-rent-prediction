@@ -1,15 +1,3 @@
-"""
-=============================================================================
-Home Rent Prediction System - Flask Web Application Backend
-=============================================================================
-Routes:
-- GET /            : Interactive Prediction Form (Home Page)
-- POST /predict    : Form submission, Preprocessing & Rent Prediction Result
-- GET /about       : Project background, dataset details, methodology
-- GET /model-info  : Model accuracy metrics, comparison table, graphs
-- POST /api/predict: JSON REST API endpoint for integration
-=============================================================================
-"""
 
 import sys
 import io
@@ -28,11 +16,9 @@ if hasattr(sys.stdout, 'reconfigure'):
 app = Flask(__name__)
 app.secret_key = "home_rent_prediction_secret_key_2026"
 
-# File paths
 MODEL_PATH = "model/rent_prediction_model.pkl"
 METADATA_PATH = "model/model_metadata.json"
 
-# Load the trained machine learning pipeline
 model_pipeline = None
 model_metadata = {
     'best_model': 'Random Forest Regressor',
@@ -46,7 +32,6 @@ model_metadata = {
 }
 
 def load_saved_model():
-    """Loads the pre-trained pipeline and metadata from disk."""
     global model_pipeline, model_metadata
     if os.path.exists(MODEL_PATH):
         try:
@@ -65,10 +50,8 @@ def load_saved_model():
         except Exception as e:
             print(f" Could not load metadata: {e}")
 
-# Initial load
 load_saved_model()
 
-# Valid choices for dropdowns & validations (Mymensingh, Bangladesh)
 VALID_LOCATIONS = [
     'Charpara', 'Town Hall', 'Kachijhuli', 'Ganginar Par',
     'Maskanda', 'Notun Bazar', 'Shehora', 'Akua',
@@ -80,10 +63,6 @@ VALID_YES_NO = ['Yes', 'No']
 
 
 def validate_input(form_data):
-    """
-    Validates input features from form or JSON payload.
-    Returns: (is_valid: bool, error_message: str or None, cleaned_dict: dict)
-    """
     errors = []
     
     # 1. Location
@@ -175,13 +154,8 @@ def validate_input(form_data):
     return True, None, cleaned_dict
 
 
-# =============================================================================
-# WEB ROUTES
-# =============================================================================
-
 @app.route('/')
 def home():
-    """Renders Home page with prediction form."""
     return render_template(
         'index.html',
         locations=VALID_LOCATIONS,
@@ -192,7 +166,6 @@ def home():
 
 @app.route('/predict', methods=['POST'])
 def predict():
-    """Processes user form submission and renders prediction result."""
     global model_pipeline
     if model_pipeline is None:
         load_saved_model()
@@ -200,7 +173,6 @@ def predict():
             flash("Model is not loaded. Please train the model first by running `python train.py`.", "danger")
             return redirect(url_for('home'))
 
-    # Validate form input
     is_valid, error_message, cleaned_data = validate_input(request.form)
     if not is_valid:
         flash(error_message, "danger")
@@ -213,17 +185,13 @@ def predict():
         )
 
     try:
-        # Convert dictionary to single-row DataFrame matching training format
         input_df = pd.DataFrame([cleaned_data])
 
-        # Predict rent using the trained sklearn Pipeline
         prediction_val = model_pipeline.predict(input_df)[0]
 
-        # Round predicted rent to nearest 100 BDT
         predicted_rent = int(round(max(5000, prediction_val) / 100.0) * 100)
         formatted_rent = f"{predicted_rent:,}"
 
-        # Approximate range based on RMSE
         rmse = model_metadata.get('rmse', 2500)
         lower_bound = max(4000, int(round((predicted_rent - rmse) / 100.0) * 100))
         upper_bound = int(round((predicted_rent + rmse) / 100.0) * 100)
@@ -247,10 +215,6 @@ def model_info():
     """Renders Model Evaluation page with graphs and metrics."""
     return render_template('model_info.html', metadata=model_metadata)
 
-
-# =============================================================================
-# BATCH CSV PREDICTION ROUTES
-# =============================================================================
 
 @app.route('/batch-predict', methods=['GET', 'POST'])
 def batch_predict():
@@ -288,10 +252,8 @@ def batch_predict():
             flash("The uploaded CSV file is empty.", "danger")
             return redirect(url_for('batch_predict'))
 
-        # Prepare feature subset
         df_features = df[required_cols].copy()
 
-        # Fill potential NaNs with sensible defaults
         df_features['furnished'] = df_features['furnished'].fillna('No')
         df_features['parking'] = df_features['parking'].fillna('No')
         df_features['balcony'] = df_features['balcony'].fillna('Yes')
@@ -302,14 +264,11 @@ def batch_predict():
         df_features['total_floors'] = pd.to_numeric(df_features['total_floors'], errors='coerce').fillna(6).astype(int)
         df_features['age'] = pd.to_numeric(df_features['age'], errors='coerce').fillna(5).astype(int)
 
-        # Batch prediction
         raw_predictions = model_pipeline.predict(df_features)
         
-        # Round predictions to nearest 100 BDT
         predicted_rents = [int(round(max(5000, p) / 100.0) * 100) for p in raw_predictions]
         df_features['predicted_monthly_rent'] = predicted_rents
 
-        # Calculate statistics
         total_records = len(df_features)
         avg_rent = float(df_features['predicted_monthly_rent'].mean())
         min_rent = float(df_features['predicted_monthly_rent'].min())
@@ -335,7 +294,6 @@ def batch_predict():
 
 @app.route('/download-sample-csv')
 def download_sample_csv():
-    """Generates and serves a sample CSV file for users to test batch prediction."""
     sample_data = {
         'location': ['Charpara', 'Kachijhuli', 'Town Hall', 'Shehora', 'Maskanda'],
         'property_type': ['Apartment', 'Duplex', 'Apartment', 'Studio', 'House'],
@@ -368,14 +326,9 @@ def download_batch_result():
     return response
 
 
-# =============================================================================
-# REST API ENDPOINT
-# =============================================================================
-
 @app.route('/api/predict', methods=['POST'])
 def api_predict():
     """
-    JSON API endpoint for rent prediction.
     Example Request Payload:
     {
         "location": "Charpara",
@@ -437,7 +390,6 @@ def api_predict():
 
 
 if __name__ == '__main__':
-    # Start Flask development server
     port = int(os.environ.get("PORT", 5000))
     print(f"\n Starting Home Rent Prediction Flask Server on http://127.0.0.1:{port}")
     app.run(host='0.0.0.0', port=port, debug=True)

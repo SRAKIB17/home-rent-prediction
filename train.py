@@ -1,24 +1,3 @@
-"""
-=============================================================================
-Home Rent Prediction System - ML Training & Evaluation Pipeline
-=============================================================================
-This script executes the complete Machine Learning workflow:
-1. Loads and explores dataset
-2. Performs data cleaning and validation
-3. Prepares ColumnTransformer (OneHotEncoder + StandardScaler)
-4. Evaluates multiple Regression algorithms:
-   - Linear Regression
-   - Decision Tree Regressor
-   - Random Forest Regressor
-   - Gradient Boosting Regressor
-5. Evaluates metrics (MAE, MSE, RMSE, R² Score)
-6. Automatically selects the best performing model
-7. Saves the complete scikit-learn Pipeline using Joblib
-8. Generates visualization charts in static/graphs/
-9. Exports model metadata JSON for Flask application display
-=============================================================================
-"""
-
 import sys
 import os
 import json
@@ -44,9 +23,6 @@ from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 
-from generate_dataset import generate_house_rent_dataset
-
-# Set plotting style
 plt.style.use('seaborn-v0_8-whitegrid' if 'seaborn-v0_8-whitegrid' in plt.style.available else 'default')
 plt.rcParams['font.sans-serif'] = 'DejaVu Sans'
 plt.rcParams['figure.autolayout'] = True
@@ -57,23 +33,15 @@ def train_and_evaluate_models():
     print("       HOME RENT PREDICTION - MACHINE LEARNING PIPELINE")
     print("=" * 70)
 
-    # 1. Dataset Loading
     data_path = "data/house_rent.csv"
-    if not os.path.exists(data_path):
-        print(f"Dataset not found at {data_path}. Generating realistic dataset...")
-        df = generate_house_rent_dataset(1600, data_path)
-    else:
-        print(f"Loading existing dataset from {data_path}...")
-        df = pd.read_csv(data_path)
+    print(f"Loading existing dataset from {data_path}...")
+    df = pd.read_csv(data_path)
 
     print(f"Dataset shape: {df.shape[0]} rows, {df.shape[1]} columns")
-
-    # 2. Data Cleaning & Validation
     initial_len = len(df)
     df = df.drop_duplicates()
     df = df.dropna()
 
-    # Filter out impossible domain values
     df = df[
         (df['bedrooms'] > 0) &
         (df['bathrooms'] > 0) &
@@ -85,7 +53,6 @@ def train_and_evaluate_models():
     ]
     print(f"Cleaned dataset: {len(df)} records (dropped {initial_len - len(df)} invalid/duplicate rows)")
 
-    # 3. Define Features and Target
     target_column = 'monthly_rent'
     categorical_features = ['location', 'property_type', 'furnished', 'parking', 'balcony']
     numerical_features = ['bedrooms', 'bathrooms', 'house_size', 'floor', 'total_floors', 'age']
@@ -93,14 +60,12 @@ def train_and_evaluate_models():
     X = df[categorical_features + numerical_features]
     y = df[target_column]
 
-    # 4. Train/Test Split (80% Train, 20% Test)
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.20, random_state=42
     )
     print(f"Train samples: {len(X_train)} | Test samples: {len(X_test)}")
 
-    # 5. Build Preprocessing Pipeline
-    # OneHotEncoder for categorical features, StandardScaler for numerical features
+  
     preprocessor = ColumnTransformer(
         transformers=[
             ('cat', OneHotEncoder(handle_unknown='ignore', sparse_output=False), categorical_features),
@@ -108,7 +73,6 @@ def train_and_evaluate_models():
         ]
     )
 
-    # 6. Candidate Algorithms
     models = {
         'Linear Regression': LinearRegression(),
         'Decision Tree': DecisionTreeRegressor(random_state=42, max_depth=12),
@@ -116,7 +80,6 @@ def train_and_evaluate_models():
         'Gradient Boosting': GradientBoostingRegressor(n_estimators=150, random_state=42, learning_rate=0.08, max_depth=5)
     }
 
-    # 7. Model Training and Evaluation Loop
     results = []
     trained_pipelines = {}
     test_predictions = {}
@@ -126,17 +89,14 @@ def train_and_evaluate_models():
     print("=" * 70)
 
     for name, model in models.items():
-        # Create complete pipeline with preprocessing and regressor
         pipeline = Pipeline(steps=[
             ('preprocessor', preprocessor),
             ('regressor', model)
         ])
 
-        # Train
         pipeline.fit(X_train, y_train)
         y_pred = pipeline.predict(X_test)
 
-        # Calculate metrics
         mae = mean_absolute_error(y_test, y_pred)
         mse = mean_squared_error(y_test, y_pred)
         rmse = np.sqrt(mse)
@@ -153,7 +113,6 @@ def train_and_evaluate_models():
         trained_pipelines[name] = pipeline
         test_predictions[name] = y_pred
 
-    # Display comparison table
     results_df = pd.DataFrame(results).sort_values(by='R2', ascending=False).reset_index(drop=True)
     print("\n--- MODEL PERFORMANCE COMPARISON ---")
     print(results_df.to_string(index=False, formatters={
@@ -163,7 +122,6 @@ def train_and_evaluate_models():
         'R2': '{:.4f}'.format
     }))
 
-    # 8. Automatic Best Model Selection
     best_model_name = results_df.iloc[0]['Model']
     best_r2 = results_df.iloc[0]['R2']
     best_rmse = results_df.iloc[0]['RMSE']
@@ -177,18 +135,15 @@ def train_and_evaluate_models():
     print(f"   MAE:  ৳ {best_mae:,.2f}")
     print("=" * 70)
 
-    # 9. Save Best Model Pipeline to Disk
     os.makedirs("model", exist_ok=True)
     model_file_path = "model/rent_prediction_model.pkl"
     joblib.dump(best_pipeline, model_file_path)
     print(f" Saved complete model pipeline to '{model_file_path}'")
 
-    # 10. Extract Feature Importance (if tree-based)
     feature_importances = []
     fitted_preprocessor = best_pipeline.named_steps['preprocessor']
     fitted_regressor = best_pipeline.named_steps['regressor']
 
-    # Get one-hot encoded feature names
     cat_encoder = fitted_preprocessor.named_transformers_['cat']
     encoded_cat_names = list(cat_encoder.get_feature_names_out(categorical_features))
     all_feature_names = encoded_cat_names + numerical_features
@@ -204,7 +159,6 @@ def train_and_evaluate_models():
         for row in feature_importances[:5]:
             print(f" - {row['Feature']}: {row['Importance']*100:.2f}%")
 
-    # Save metadata JSON for Flask templates
     metadata = {
         'best_model': best_model_name,
         'r2_score': round(float(best_r2), 4),
@@ -221,7 +175,6 @@ def train_and_evaluate_models():
         json.dump(metadata, f, indent=4)
     print(" Model metadata saved to 'model/model_metadata.json'")
 
-    # 11. Generate Evaluation Graphs for Presentation & Web UI
     os.makedirs("static/graphs", exist_ok=True)
     generate_visualizations(df, y_test, test_predictions, best_model_name, results_df, all_feature_names, fitted_regressor)
 
@@ -229,14 +182,12 @@ def train_and_evaluate_models():
 
 
 def generate_visualizations(df, y_test, test_predictions, best_model_name, results_df, all_feature_names, regressor):
-    """Generates 5 informative charts saved to static/graphs/."""
     print("\nGenerating model evaluation plots in 'static/graphs/'...")
 
-    # Graph 1: Actual vs Predicted Rent (Best Model)
     plt.figure(figsize=(8, 6))
     y_pred_best = test_predictions[best_model_name]
     plt.scatter(y_test, y_pred_best, alpha=0.6, color='#2563eb', edgecolors='k', s=45)
-    # Perfect fit line
+
     min_val = min(y_test.min(), y_pred_best.min())
     max_val = max(y_test.max(), y_pred_best.max())
     plt.plot([min_val, max_val], [min_val, max_val], color='#dc2626', linestyle='--', linewidth=2.5, label='Perfect Prediction')
@@ -248,7 +199,6 @@ def generate_visualizations(df, y_test, test_predictions, best_model_name, resul
     plt.savefig('static/graphs/actual_vs_predicted.png', dpi=200, bbox_inches='tight')
     plt.close()
 
-    # Graph 2: Feature Importance Bar Chart
     if hasattr(regressor, 'feature_importances_'):
         plt.figure(figsize=(9, 6))
         importances = regressor.feature_importances_
@@ -265,7 +215,6 @@ def generate_visualizations(df, y_test, test_predictions, best_model_name, resul
         plt.savefig('static/graphs/feature_importance.png', dpi=200, bbox_inches='tight')
         plt.close()
 
-    # Graph 3: Rent Distribution
     plt.figure(figsize=(8, 5.5))
     sns.histplot(df['monthly_rent'], kde=True, color='#4f46e5', bins=28, edgecolor='black', alpha=0.65)
     plt.title('Monthly Rent Distribution in Mymensingh (Dataset)', fontsize=14, fontweight='bold', pad=12)
@@ -275,7 +224,6 @@ def generate_visualizations(df, y_test, test_predictions, best_model_name, resul
     plt.savefig('static/graphs/rent_distribution.png', dpi=200, bbox_inches='tight')
     plt.close()
 
-    # Graph 4: Correlation Heatmap
     plt.figure(figsize=(8, 6.5))
     num_cols = ['bedrooms', 'bathrooms', 'house_size', 'floor', 'total_floors', 'age', 'monthly_rent']
     corr = df[num_cols].corr()
@@ -284,7 +232,6 @@ def generate_visualizations(df, y_test, test_predictions, best_model_name, resul
     plt.savefig('static/graphs/correlation_heatmap.png', dpi=200, bbox_inches='tight')
     plt.close()
 
-    # Graph 5: Model Comparison Chart (R² Score & RMSE)
     fig, ax1 = plt.subplots(figsize=(9, 5.5))
 
     x = np.arange(len(results_df))
